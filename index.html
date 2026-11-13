@@ -51,7 +51,7 @@ button { font: inherit; color: inherit; }
 }
 .nav ul {
   list-style: none; margin: 0 auto; padding: 9px 0;
-  max-width: 720px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  max-width: 720px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
 }
 .nav a {
   display: block; text-align: center; padding: 5px 0; line-height: 1.4;
@@ -180,6 +180,10 @@ h1 { font-size: clamp(2.1rem, 10vw, 3.1rem); line-height: 1.25; margin: 26px 0 6
 .card li { position: relative; padding-left: 20px; font-size: .93rem; line-height: 1.65; }
 .card li + li { margin-top: 6px; }
 .card li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--c); border: 2px solid var(--ink); }
+.card li .sub { display: block; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.card li .price { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+.card li.empty { color: var(--muted); }
+.card li.empty::before { background: #fff; border-style: dashed; }
 footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: center; line-height: 1.7; }
 
 @media (min-width: 640px) {
@@ -421,6 +425,7 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
     <li><a href="#top">首頁</a></li>
     <li><a href="#countries">國家</a></li>
     <li><a href="#schedule">行程</a></li>
+    <li><a href="#shop">購物</a></li>
     <li><a href="#notes">提醒</a></li>
   </ul>
 </nav>
@@ -579,6 +584,13 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
     <div class="panel" id="panel" role="tabpanel" tabindex="-1"></div>
   </section>
 
+  <!-- 購物清單（內容由下方 script 的 SHOP 資料產生） -->
+  <section id="shop" aria-labelledby="h-shop">
+    <h2 class="h2" id="h-shop" style="--c:var(--yellow)">各國建議購買</h2>
+    <p class="lead">依國家整理的伴手禮與必買清單。</p>
+    <div class="cards" id="shop-list"></div>
+  </section>
+
   <!-- 提醒 -->
   <section id="notes" aria-labelledby="h-notes">
     <h2 class="h2" id="h-notes" style="--c:var(--aqua)">出發前提醒</h2>
@@ -637,7 +649,7 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
   function setNavH() { document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px'); }
   setNavH(); window.addEventListener('resize', setNavH); window.addEventListener('load', setNavH);
 
-  var links = {}, ids = ['top', 'countries', 'schedule', 'notes'], ticking = false;
+  var links = {}, ids = ['top', 'countries', 'schedule', 'shop', 'notes'], ticking = false;
   [].forEach.call(nav.querySelectorAll('a'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
   function spy() {
     var line = nav.offsetHeight + window.innerHeight * 0.25, now = ids[0];
@@ -678,6 +690,45 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
     }
   }
   tick(); setInterval(tick, 1000);
+
+  /* ---- 各國建議購買清單 ----
+     在每個國家的 items 陣列裡新增商品，格式：
+       { name: '商品名稱', note: '備註（可省略）', price: '參考價（可省略）' }
+     例：{ name: '羊毛襪', note: '超市或機場都有', price: '約 15 歐' }  */
+  var SHOP = [
+    { country: '瑞典',     c: 'var(--yellow)', items: [
+      { name: '鹹甘草糖 Saltlakrits', note: '瑞典特色糖果，味道獨特，喜好兩極，建議先買小包試吃' },
+      { name: '北歐設計家居小物', note: 'Lagerhaus、DesignTorget 價格較親民；NK、Åhléns 百貨有杯子、燭台、筆記本' },
+      { name: '諾貝爾獎周邊', note: '鑰匙圈、明信片等，斯德哥爾摩舊城區的紀念品店也買得到' }
+    ] },
+    { country: '冰島',     c: 'var(--aqua)',   items: [
+      { name: 'Lopapeysa 冰島羊毛衫', note: '傳統圖騰；Icewear 價格較親民，Alafoss 工廠店也有羊毛線，66°North 偏高價' },
+      { name: 'Omnom 手工巧克力', note: '包裝漂亮適合送禮；超市也有 Sirius 等在地品牌' },
+      { name: '冰島鹽（熔岩鹽、甘草鹽）', note: 'Bónus、Hagkaup 等超市買得到' }
+    ] },
+    { country: '芬蘭',     c: 'var(--green)',  items: [
+      {name:"藍莓汁", price:"約 10 歐", note:"芬蘭超市都有賣"},
+      { name: 'Fazer 巧克力', note: '超市買就好，機場不一定比較便宜' },
+      { name: 'Marimekko 與 Iittala 設計品', note: '赫爾辛基市區的 Stockmann 百貨有販售' }
+    ] },
+    { country: '愛沙尼亞', c: 'var(--coral)',  items: [
+      { name: 'Kalev 巧克力', note: '舊城區有 Kalev 專賣店；Maiasmokk 咖啡館有杏仁糖 Marzipan' },
+      { name: '杜松木工藝品', note: '用愛沙尼亞杜松木製作，舊城維魯門外的露天攤位選擇多' },
+      { name: 'Vana Tallinn 利口酒', note: '塔林代表性烈酒；手提登機有液體限制，建議放託運行李' }
+    ] },
+    { country: '土耳其（轉機）', c: 'var(--bg)', items: [
+      { name: '土耳其軟糖 Lokum', note: '口味多（開心果、玫瑰、石榴等），很甜，送禮買小盒即可' },
+      { name: 'Ülker、ETi 零食', note: '當地品牌，適合大量分送' }
+    ] }
+  ];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
+  document.getElementById('shop-list').innerHTML = SHOP.map(function (g) {
+    var li = g.items.length ? g.items.map(function (it) {
+      return '<li>' + esc(it.name) + (it.price ? ' <span class="price">' + esc(it.price) + '</span>' : '') +
+        (it.note ? '<span class="sub">' + esc(it.note) + '</span>' : '') + '</li>';
+    }).join('') : '<li class="empty">尚未新增商品</li>';
+    return '<article class="card" style="--c:' + g.c + '"><h3>' + esc(g.country) + '</h3><ul>' + li + '</ul></article>';
+  }).join('');
 
   /* ---- 每日行程資料 ---- */
   var TAG = {
