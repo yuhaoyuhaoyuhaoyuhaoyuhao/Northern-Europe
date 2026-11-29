@@ -108,6 +108,15 @@ h1 { font-size: clamp(2.1rem, 10vw, 3.1rem); line-height: 1.25; margin: 26px 0 6
 .country .days { margin: 0; color: var(--muted); font-size: .9rem; }
 .country .spots-text { margin: 8px 0 10px; font-size: .95rem; }
 
+/* ---------- 時間、首都、貨幣 ---------- */
+.facts { margin: 0 0 10px; padding: 8px 12px; border: 2px dashed var(--ink); border-radius: 14px; background: var(--bg); font-size: .88rem; line-height: 1.55; }
+.facts > div { display: flex; gap: 10px; align-items: baseline; }
+.facts > div + div { margin-top: 2px; }
+.facts dt { flex: none; width: 4.4em; color: var(--muted); }
+.facts dd { margin: 0; min-width: 0; }
+.facts .lt { font-variant-numeric: tabular-nums; }
+.facts small { display: block; color: var(--muted); font-size: .75rem; line-height: 1.4; }
+
 /* ---------- 小標籤 ---------- */
 .tag {
   display: inline-block; padding: 0 10px; margin: 0 6px 4px 0;
@@ -520,14 +529,33 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
   <!-- 國家 -->
   <section id="countries" aria-labelledby="h-countries">
     <h2 class="h2" id="h-countries" style="--c:var(--green)">會去的國家</h2>
-    <p class="lead">4 國入境觀光，另外 1 國只在機場轉機。</p>
+    <p class="lead">4 國入境觀光，1 國只在機場轉機，另附出發地台灣。當地時間為即時顯示。</p>
     <div class="grid">
+      <article class="country" style="--c:var(--green)">
+        <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#ill-plane"/></svg></div>
+        <div class="body">
+          <h3>台灣</h3>
+          <p class="days">D1，12/12 出發；D10，12/21 返抵</p>
+          <p class="spots-text">桃園國際機場出發，回程也在桃園返抵。</p>
+          <dl class="facts">
+            <div><dt>當地時間</dt><dd><span class="lt" data-tz="Asia/Taipei">--:--:--</span><small data-diff="Asia/Taipei"></small></dd></div>
+            <div><dt>首都</dt><dd>台北</dd></div>
+            <div><dt>貨幣</dt><dd>新台幣 TWD</dd></div>
+          </dl>
+          <span class="tag t-plane">出發地</span>
+        </div>
+      </article>
       <article class="country" style="--c:var(--yellow)">
         <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#ill-stockholm"/></svg></div>
         <div class="body">
           <h3>瑞典</h3>
           <p class="days">D2–D3，12/13–12/14</p>
           <p class="spots-text">斯德哥爾摩市區：皇宮、大教堂、舊城區。</p>
+          <dl class="facts">
+            <div><dt>當地時間</dt><dd><span class="lt" data-tz="Europe/Stockholm">--:--:--</span><small data-diff="Europe/Stockholm"></small></dd></div>
+            <div><dt>首都</dt><dd>斯德哥爾摩</dd></div>
+            <div><dt>貨幣</dt><dd>瑞典克朗 SEK</dd></div>
+          </dl>
           <span class="tag t-visit">入境觀光</span>
         </div>
       </article>
@@ -537,6 +565,11 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
           <h3>冰島</h3>
           <p class="days">D3–D6，12/14–12/17</p>
           <p class="spots-text">藍湖溫泉、南部瀑布與黑沙灘、黃金線、雪上摩托車、雷克雅未克市區。</p>
+          <dl class="facts">
+            <div><dt>當地時間</dt><dd><span class="lt" data-tz="Atlantic/Reykjavik">--:--:--</span><small data-diff="Atlantic/Reykjavik"></small></dd></div>
+            <div><dt>首都</dt><dd>雷克雅維克</dd></div>
+            <div><dt>貨幣</dt><dd>冰島克朗 ISK</dd></div>
+          </dl>
           <span class="tag t-visit">入境觀光</span>
         </div>
       </article>
@@ -546,6 +579,11 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
           <h3>芬蘭</h3>
           <p class="days">D7–D8，12/18–12/19</p>
           <p class="spots-text">赫爾辛基市區、波爾沃小鎮，晚上登上詩麗雅號遊輪。</p>
+          <dl class="facts">
+            <div><dt>當地時間</dt><dd><span class="lt" data-tz="Europe/Helsinki">--:--:--</span><small data-diff="Europe/Helsinki"></small></dd></div>
+            <div><dt>首都</dt><dd>赫爾辛基</dd></div>
+            <div><dt>貨幣</dt><dd>歐元 EUR</dd></div>
+          </dl>
           <span class="tag t-visit">入境觀光</span>
         </div>
       </article>
@@ -555,6 +593,11 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
           <h3>愛沙尼亞</h3>
           <p class="days">D9，12/20</p>
           <p class="spots-text">塔林舊城區、市政廳廣場、古城牆。</p>
+          <dl class="facts">
+            <div><dt>當地時間</dt><dd><span class="lt" data-tz="Europe/Tallinn">--:--:--</span><small data-diff="Europe/Tallinn"></small></dd></div>
+            <div><dt>首都</dt><dd>塔林</dd></div>
+            <div><dt>貨幣</dt><dd>歐元 EUR</dd></div>
+          </dl>
           <span class="tag t-visit">入境觀光</span>
         </div>
       </article>
@@ -564,6 +607,11 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
           <h3>土耳其</h3>
           <p class="days">D1–D2、D9–D10，12/12–12/13、12/20–12/21</p>
           <p class="spots-text">伊斯坦堡機場，去程與回程各轉機一次。</p>
+          <dl class="facts">
+            <div><dt>當地時間</dt><dd><span class="lt" data-tz="Europe/Istanbul">--:--:--</span><small data-diff="Europe/Istanbul"></small></dd></div>
+            <div><dt>首都</dt><dd>安卡拉<small>轉機的伊斯坦堡不是首都</small></dd></div>
+            <div><dt>貨幣</dt><dd>土耳其里拉 TRY</dd></div>
+          </dl>
           <span class="tag t-transit">僅轉機</span>
         </div>
       </article>
@@ -690,6 +738,41 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
     }
   }
   tick(); setInterval(tick, 1000);
+
+  /* ---- 各國當地時間（依瀏覽器 Intl 時區資料即時計算，含與台灣的時差） ---- */
+  var lt = [].slice.call(document.querySelectorAll('[data-tz]'));
+  var diffEls = [].slice.call(document.querySelectorAll('[data-diff]'));
+  var fmtCache = {};
+  function getLocalTime(tz, d) {
+    var f = fmtCache[tz] || (fmtCache[tz] = new Intl.DateTimeFormat('zh-TW', {
+      timeZone: tz, month: 'numeric', day: 'numeric', weekday: 'short',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+    }));
+    var p = {}; f.formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    var h = p.hour === '24' ? '00' : p.hour;
+    return p.month + '/' + p.day + '（' + p.weekday.replace('週', '') + '）' + h + ':' + p.minute + ':' + p.second;
+  }
+  function offsetMin(tz, d) {
+    var s = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset' }).formatToParts(d)
+      .filter(function (x) { return x.type === 'timeZoneName'; })[0].value;
+    var m = /GMT([+-])(\d{2}):?(\d{2})?/.exec(s);
+    return m ? (m[1] === '-' ? -1 : 1) * (+m[2] * 60 + +(m[3] || 0)) : 0;
+  }
+  function updateLocal() {
+    var d = new Date();
+    lt.forEach(function (el) { el.textContent = getLocalTime(el.getAttribute('data-tz'), d); });
+  }
+  function updateDiff() {
+    var d = new Date(), base = offsetMin('Asia/Taipei', d);
+    diffEls.forEach(function (el) {
+      var tz = el.getAttribute('data-diff');
+      try {
+        var h = (offsetMin(tz, d) - base) / 60;
+        el.textContent = tz === 'Asia/Taipei' ? '基準時間' : '比台灣' + (h < 0 ? '慢 ' : '快 ') + Math.abs(h) + ' 小時';
+      } catch (e) { el.textContent = ''; }
+    });
+  }
+  try { updateLocal(); updateDiff(); setInterval(updateLocal, 1000); setInterval(updateDiff, 60000); } catch (e) {}
 
   /* ---- 各國建議購買清單 ----
      在每個國家的 items 陣列裡新增商品，格式：
