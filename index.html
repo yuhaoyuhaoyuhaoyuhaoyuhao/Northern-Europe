@@ -718,15 +718,16 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
   window.addEventListener('resize', onScroll);
   spy();
 
-  /* ---- 出發倒數（以台灣時間 12/12 00:00 為出發） ---- */
+  /* ---- 倒數：出發前倒數到 T0（台灣時間 12/12 00:00），旅程中倒數到 T1（12/21 結束，暫以 12/22 00:00 代替返抵時間） ---- */
   var T0 = Date.parse('2026-12-12T00:00:00+08:00');
   var T1 = Date.parse('2026-12-22T00:00:00+08:00');
   var cd = document.getElementById('cd'), msg = document.getElementById('cd-msg'), lab = document.getElementById('cd-label');
   var nd = document.getElementById('cd-d'), nh = document.getElementById('cd-h'), nm = document.getElementById('cd-m'), ns = document.getElementById('cd-s');
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function tick() {
-    var now = Date.now(), diff = T0 - now;
+    var now = Date.now(), target = now < T0 ? T0 : T1, diff = target - now;
     if (diff > 0) {
+      lab.textContent = now < T0 ? '離出發還有' : '旅程還有';
       var s = Math.floor(diff / 1000);
       nd.textContent = Math.floor(s / 86400);
       nh.textContent = pad(Math.floor(s % 86400 / 3600));
@@ -734,7 +735,7 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
       ns.textContent = pad(s % 60);
     } else {
       cd.hidden = true; lab.hidden = true; msg.hidden = false;
-      msg.textContent = now < T1 ? '旅程進行中，路上小心，玩得開心！' : '旅程結束，歡迎回家！';
+      msg.textContent = '旅程結束，歡迎回家！';
     }
   }
   tick(); setInterval(tick, 1000);
