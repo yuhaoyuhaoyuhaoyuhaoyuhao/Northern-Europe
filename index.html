@@ -108,6 +108,18 @@ h1 { font-size: clamp(2.1rem, 10vw, 3.1rem); line-height: 1.25; margin: 26px 0 6
 .country .days { margin: 0; color: var(--muted); font-size: .9rem; }
 .country .spots-text { margin: 8px 0 10px; font-size: .95rem; }
 
+/* ---------- 時間、首都、貨幣 ---------- */
+.info-h { display: inline-block; margin: 30px 0 0; padding: 2px 18px; border: var(--line); border-radius: 999px; background: var(--aqua); font-size: 1.1rem; box-shadow: 3px 3px 0 var(--ink); }
+.info-wrap { border: var(--line); border-radius: 22px; background: #fff; overflow: hidden; box-shadow: 4px 4px 0 var(--ink); }
+.info { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.5; }
+.info th, .info td { padding: 8px 10px; text-align: left; vertical-align: top; border-top: 2px dashed var(--ink); }
+.info thead th { background: var(--yellow); border-top: 0; border-bottom: var(--line); font-size: .85rem; }
+.info tbody th { font-weight: 400; white-space: nowrap; }
+.info small { display: block; color: var(--muted); font-size: .75rem; line-height: 1.4; }
+.info tr.home { background: var(--bg); }
+.info tr.transit { background: var(--bg); }
+@media (max-width: 400px) { .info th, .info td { padding: 7px 6px; } .info { font-size: .82rem; } }
+
 /* ---------- 小標籤 ---------- */
 .tag {
   display: inline-block; padding: 0 10px; margin: 0 6px 4px 0;
@@ -567,6 +579,22 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
           <span class="tag t-transit">僅轉機</span>
         </div>
       </article>
+    </div>
+
+    <h3 class="info-h">當地時間、首都與貨幣</h3>
+    <p class="lead">以 12 月冬令時間計算，時差以台灣為準。</p>
+    <div class="info-wrap">
+      <table class="info">
+        <thead><tr><th scope="col">國家</th><th scope="col">冬令時間</th><th scope="col">首都</th><th scope="col">貨幣</th></tr></thead>
+        <tbody>
+          <tr class="home"><th scope="row">台灣</th><td>UTC+8<small>基準</small></td><td>台北</td><td>新台幣 TWD</td></tr>
+          <tr><th scope="row">瑞典</th><td>UTC+1<small>比台灣慢 7 小時</small></td><td>斯德哥爾摩</td><td>瑞典克朗 SEK</td></tr>
+          <tr><th scope="row">冰島</th><td>UTC+0<small>比台灣慢 8 小時</small></td><td>雷克雅維克</td><td>冰島克朗 ISK</td></tr>
+          <tr><th scope="row">芬蘭</th><td>UTC+2<small>比台灣慢 6 小時</small></td><td>赫爾辛基</td><td>歐元 EUR</td></tr>
+          <tr><th scope="row">愛沙尼亞</th><td>UTC+2<small>比台灣慢 6 小時</small></td><td>塔林</td><td>歐元 EUR</td></tr>
+          <tr class="transit"><th scope="row">土耳其<small>僅轉機</small></th><td>UTC+3<small>比台灣慢 5 小時</small></td><td>安卡拉</td><td>土耳其里拉 TRY</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
