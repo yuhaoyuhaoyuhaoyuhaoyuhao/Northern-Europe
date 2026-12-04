@@ -529,7 +529,7 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
   <!-- 國家 -->
   <section id="countries" aria-labelledby="h-countries">
     <h2 class="h2" id="h-countries" style="--c:var(--green)">會去的國家</h2>
-    <p class="lead">4 國入境觀光，1 國只在機場轉機，另附出發地台灣。當地時間為即時顯示。</p>
+    <p></p>
     <div class="grid">
       <article class="country" style="--c:var(--green)">
         <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#ill-plane"/></svg></div>
@@ -541,6 +541,7 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
             <div><dt>當地時間</dt><dd><span class="lt" data-tz="Asia/Taipei">--:--:--</span><small data-diff="Asia/Taipei"></small></dd></div>
             <div><dt>首都</dt><dd>台北</dd></div>
             <div><dt>貨幣</dt><dd>新台幣 TWD</dd></div>
+            <div><dt>歐元</dt><dd class="fx" data-fx-twd="EUR">1 EUR ≈ NT$35.6</dd></div>
           </dl>
           <span class="tag t-plane">出發地</span>
         </div>
@@ -555,6 +556,8 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
             <div><dt>當地時間</dt><dd><span class="lt" data-tz="Europe/Stockholm">--:--:--</span><small data-diff="Europe/Stockholm"></small></dd></div>
             <div><dt>首都</dt><dd>斯德哥爾摩</dd></div>
             <div><dt>貨幣</dt><dd>瑞典克朗 SEK</dd></div>
+            <div><dt>換台幣</dt><dd class="fx" data-fx-twd="SEK">1 SEK ≈ NT$3.18</dd></div>
+            <div><dt>換歐元</dt><dd class="fx" data-fx-eur="SEK">1 EUR ≈ 11.2 SEK</dd></div>
           </dl>
           <span class="tag t-visit">入境觀光</span>
         </div>
@@ -569,6 +572,8 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
             <div><dt>當地時間</dt><dd><span class="lt" data-tz="Atlantic/Reykjavik">--:--:--</span><small data-diff="Atlantic/Reykjavik"></small></dd></div>
             <div><dt>首都</dt><dd>雷克雅維克</dd></div>
             <div><dt>貨幣</dt><dd>冰島克朗 ISK</dd></div>
+            <div><dt>換台幣</dt><dd class="fx" data-fx-twd="ISK">1 ISK ≈ NT$0.261</dd></div>
+            <div><dt>換歐元</dt><dd class="fx" data-fx-eur="ISK">1 EUR ≈ 137 ISK</dd></div>
           </dl>
           <span class="tag t-visit">入境觀光</span>
         </div>
@@ -583,6 +588,7 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
             <div><dt>當地時間</dt><dd><span class="lt" data-tz="Europe/Helsinki">--:--:--</span><small data-diff="Europe/Helsinki"></small></dd></div>
             <div><dt>首都</dt><dd>赫爾辛基</dd></div>
             <div><dt>貨幣</dt><dd>歐元 EUR</dd></div>
+            <div><dt>換台幣</dt><dd class="fx" data-fx-twd="EUR">1 EUR ≈ NT$35.6</dd></div>
           </dl>
           <span class="tag t-visit">入境觀光</span>
         </div>
@@ -597,6 +603,7 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
             <div><dt>當地時間</dt><dd><span class="lt" data-tz="Europe/Tallinn">--:--:--</span><small data-diff="Europe/Tallinn"></small></dd></div>
             <div><dt>首都</dt><dd>塔林</dd></div>
             <div><dt>貨幣</dt><dd>歐元 EUR</dd></div>
+            <div><dt>換台幣</dt><dd class="fx" data-fx-twd="EUR">1 EUR ≈ NT$35.6</dd></div>
           </dl>
           <span class="tag t-visit">入境觀光</span>
         </div>
@@ -611,6 +618,8 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
             <div><dt>當地時間</dt><dd><span class="lt" data-tz="Europe/Istanbul">--:--:--</span><small data-diff="Europe/Istanbul"></small></dd></div>
             <div><dt>首都</dt><dd>安卡拉<small>轉機的伊斯坦堡不是首都</small></dd></div>
             <div><dt>貨幣</dt><dd>土耳其里拉 TRY</dd></div>
+            <div><dt>換台幣</dt><dd class="fx" data-fx-twd="TRY">1 TRY ≈ NT$0.647</dd></div>
+            <div><dt>換歐元</dt><dd class="fx" data-fx-eur="TRY">1 EUR ≈ 55.1 TRY</dd></div>
           </dl>
           <span class="tag t-transit">僅轉機</span>
         </div>
@@ -621,7 +630,7 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
   <!-- 每日行程 -->
   <section id="schedule" aria-labelledby="h-schedule">
     <h2 class="h2" id="h-schedule" style="--c:var(--coral)">每日行程</h2>
-    <p class="lead">點上方的日期，切換每天的行程。</p>
+    <p class="lead"></p>
     <div class="legend" aria-label="標籤說明">
       <span class="tag t-plane">飛機</span><span class="tag t-bus">專車</span><span class="tag t-ship">遊輪</span><span class="tag t-snow">雪上摩托車</span>
       <span class="sep"></span>
@@ -635,56 +644,72 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
   <!-- 購物清單（內容由下方 script 的 SHOP 資料產生） -->
   <section id="shop" aria-labelledby="h-shop">
     <h2 class="h2" id="h-shop" style="--c:var(--yellow)">各國建議購買</h2>
-    <p class="lead">依國家整理的伴手禮與必買清單。</p>
+    <p class="lead"></p>
     <div class="cards" id="shop-list"></div>
   </section>
 
   <!-- 提醒 -->
   <section id="notes" aria-labelledby="h-notes">
     <h2 class="h2" id="h-notes" style="--c:var(--aqua)">出發前提醒</h2>
-    <p class="lead">行程表上寫的重點，加上選 eSIM 時要確認的事。</p>
+    <p class="lead"></p>
     <div class="cards">
-      <article class="card" style="--c:var(--yellow)">
-        <h3>出發前 14 天要決定</h3>
+      <article class="card" style="--c:var(--coral)">
+        <h3>行李規格</h3>
         <ul>
-          <li>12/12 出發，14 天前約為 11/28。</li>
-          <li>藍湖：不泡的話要在這之前告知，每人退費 30 歐，14 天內或當天才取消不能退費。</li>
-          <li>雪上摩托車：不騎乘每人退費 60 歐；想自己單獨騎乘加 100 歐，需教練協助駕駛加 400 歐。</li>
+          <li>托運：每人 1 件 23 公斤，長寬高總和不超過 158 公分。</li>
+          <li>手提：土耳其航空 1 件 7 公斤（55×40×20 公分）；冰島航空 1 件 10 公斤。</li>
+          <li>12/14、12/18 搭冰島航空，限制很嚴格，且不能升等團體商務艙，請照冰島航空規定準備。</li>
+        </ul>
+      </article>
+      <article class="card" style="--c:var(--yellow)">
+        <h3>登機安全</h3>
+        <ul>
+          <li>行動電源只能手提、嚴禁托運，容量不超過 100W（約 20000mAh），標示要清楚。</li>
+          <li>手提液體、乳狀、膏狀物單瓶 100cc 以下，全放進透明夾鏈袋；超過 100cc 要托運。</li>
+          <li>可隨身帶：貴重物品、行動電源、60 公分內的收合雨傘、腳架、自拍棒、保溫瓶。</li>
+          <li>簡單藥品（腸胃、感冒、輕傷、暈車）可托運；慢性病藥要隨身並帶處方箋。</li>
         </ul>
       </article>
       <article class="card" style="--c:var(--aqua)">
-        <h3>eSIM 確認清單</h3>
+        <h3>證件與金錢</h3>
         <ul>
-          <li>方案要涵蓋瑞典、冰島、芬蘭、愛沙尼亞。</li>
-          <li>冰島不屬於歐盟，不要買只涵蓋「歐盟和英國」的方案。</li>
-          <li>想在伊斯坦堡轉機時也上網，再確認是否涵蓋土耳其。</li>
-          <li>下單前，到方案詳細資料逐國核對涵蓋清單。</li>
-        </ul>
-      </article>
-      <article class="card" style="--c:var(--coral)">
-        <h3>遊輪與行李</h3>
-        <ul>
-          <li>上船後建議關閉 eSIM 與原門號的數據漫遊，船上海上網路的漫遊費通常很高。</li>
-          <li>D3 的中段航班對行李重量限制嚴格，搭機前先量好。</li>
-          <li>遊輪每人一件大件行李由行李車運送，超過一件約 25 歐。</li>
+          <li>護照效期要到回國日起算 6 個月以上，至少 2 頁空白，不可污損。</li>
+          <li>2 吋照片 3 張（要和護照上的不同）、身分證正本或影印、電子檔，護照遺失時備用。</li>
+          <li>現金每人約 500 歐元（台灣最大換 100 歐元面額）；另備導遊、司機、領隊服務費每天 12 歐元，共 120 歐元。</li>
+          <li>信用卡 2 到 3 張，Master 或 Visa 通用，JCB 和 AE 不少店不收；大額消費前先請銀行調高額度。</li>
+          <li>用防扒隨身包或隱形腰包，護照、現金、信用卡貼身收好。</li>
         </ul>
       </article>
       <article class="card" style="--c:var(--green)">
-        <h3>記得帶</h3>
+        <h3>生活用品</h3>
+        <ul>
+          <li>牙膏、牙刷、刮鬍刀、室內拖鞋：歐洲飯店通常不提供。</li>
+          <li>氣候乾燥，帶保濕乳液。</li>
+          <li>歐規轉接插頭團費已含；自帶煮水器電壓要 220V。</li>
+          <li>購物袋，歐洲超市、藥妝店、市集要自備。</li>
+          <li>可帶泡麵，歐洲口味偏鹹、早餐簡單；肉製品、水果、種子、乳製品不能帶進歐盟或帶回台灣，會被重罰。</li>
+        </ul>
+      </article>
+      <article class="card" style="--c:var(--yellow)">
+        <h3>衣著與鞋子</h3>
         <ul>
           <li>保暖外套，機上過夜用得到。</li>
-          <li>泳裝用具，D3 去藍湖。</li>
-          <li>中高筒防水靴或登山鞋，D5 雪上摩托車建議穿。</li>
-          <li>台灣駕照，騎雪上摩托車的駕駛人要出示。</li>
-          <li>歐規轉接插頭，團費已含，每人一個。</li>
+          <li>洋蔥式穿搭：發熱衣、薄長袖、厚羽絨防水外套，加圍巾、手套、毛帽、暖暖包、折疊傘或雨衣。</li>
+          <li>防滑的中高筒登山鞋或防滑運動鞋，不要穿 UGG，雪地很滑；行走不便可帶護膝。</li>
+        </ul>
+      </article>
+      <article class="card" style="--c:var(--coral)">
+        <h3>藍湖與雪上摩托車</h3>
+        <ul>
+          <li>藍湖（D3）：泳衣或泳褲、濕衣袋、髮圈（長髮要盤起）；有提供毛巾、沐浴乳、洗髮精，建議自帶潤髮乳。</li>
+          <li>雪上摩托車（D5）：駕駛人帶台灣駕照，建議穿防滑中高筒鞋。</li>
         </ul>
       </article>
     </div>
   </section>
 
   <footer>
-    資料來源：可樂旅遊行程頁。日期依 12/12 出發、12/21 返抵逐日推算，<br>
-    行程與航班時間以出發前說明會為準。
+    資料來源：可樂旅遊行程頁與導遊出發前通知。<br>
   </footer>
 </main>
 
@@ -775,6 +800,27 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
   }
   try { updateLocal(); updateDiff(); setInterval(updateLocal, 1000); setInterval(updateDiff, 60000); } catch (e) {}
 
+  /* ---- 匯率（open.er-api.com 免費介面，以 1 台幣為基準；失敗時沿用頁面上的預設數字） ---- */
+  function fxFmt(n) { return n >= 100 ? Math.round(n) : n >= 10 ? n.toFixed(1) : n >= 1 ? n.toFixed(2) : n.toFixed(3); }
+  function updateFx(r) {
+    [].forEach.call(document.querySelectorAll('[data-fx-twd]'), function (el) {
+      var c = el.getAttribute('data-fx-twd'); if (!r[c]) return;
+      el.textContent = '1 ' + c + ' ≈ NT$' + fxFmt(1 / r[c]);
+    });
+    [].forEach.call(document.querySelectorAll('[data-fx-eur]'), function (el) {
+      var c = el.getAttribute('data-fx-eur'); if (!r[c] || !r.EUR) return;
+      el.textContent = '1 EUR ≈ ' + fxFmt(r[c] / r.EUR) + ' ' + c;
+    });
+  }
+  try {
+    fetch('https://open.er-api.com/v6/latest/TWD').then(function (res) { return res.json(); }).then(function (j) {
+      if (!j || j.result !== 'success') return;
+      updateFx(j.rates);
+      var d = new Date(j.time_last_update_unix * 1000), el = document.getElementById('fx-date');
+      if (el) el.textContent = (d.getMonth() + 1) + '/' + (d.getDate() < 10 ? '0' : '') + d.getDate();
+    }).catch(function () {});
+  } catch (e) {}
+
   /* ---- 各國建議購買清單 ----
      在每個國家的 items 陣列裡新增商品，格式：
        { name: '商品名稱', note: '備註（可省略）', price: '參考價（可省略）' }
@@ -792,7 +838,8 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
     ] },
     { country: '芬蘭',     c: 'var(--green)',  items: [
       {name:"藍莓汁", price:"約 10 歐", note:"芬蘭超市都有賣"},
-      { name: 'Fazer 巧克力', note: '徐老闆要求超市買就好，機場不一定比較便宜' },
+      { name: 'Fazer 巧克力', note: '徐老闆要求的，超市買就好，機場不一定比較便宜' },
+      { name: 'BELCOLADE', note: '徐老闆要求的，超市買就好，機場不一定比較便宜' },
       { name: 'Marimekko 與 Iittala 設計品', note: '赫爾辛基市區的 Stockmann 百貨有販售' }
     ] },
     { country: '愛沙尼亞', c: 'var(--coral)',  items: [
@@ -821,15 +868,16 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
   };
   var DAYS = [
     { d: 'D1', date: '12/12', wd: '六', where: '台灣到土耳其', title: '桃園出發', ill: 'plane', c: 'var(--bg)', items: [
-      { n: '#fff', tags: ['plane'], t: '桃園 → 伊斯坦堡', m: '飛行約 12 小時 40 分，要在飛機上過夜。',
+      { n: '#fff', tags: ['plane'], t: '桃園 → 伊斯坦堡', m: 'TK025・22:00 起飛，隔天 05:50 抵達。飛行約 12 小時 50 分，要在飛機上過夜。',
         notes: ['請自備可以保暖的外套，穿舒適寬鬆的衣物與鞋子，機上空間較小。', '出發前會舉辦線上說明會，業務會通知連結、日期與時間。', '團費已含導覽耳機、行李束帶、歐規轉接插頭，每人各一。'] }
     ] },
     { d: 'D2', date: '12/13', wd: '日', where: '土耳其轉機，瑞典', title: '斯德哥爾摩', ill: 'stockholm', c: 'var(--yellow)', items: [
-      { n: 'var(--aqua)', tags: ['plane'], t: '伊斯坦堡 → 斯德哥爾摩', m: '在伊斯坦堡轉機，飛行約 3 小時 20 分。' },
+      { n: 'var(--aqua)', tags: ['plane'], t: '伊斯坦堡 → 斯德哥爾摩', m: 'TK1793・08:20 起飛，10:00 抵達。飛行約 3 小時 40 分。',
+        notes: ['在伊斯坦堡的轉機時間約 2 小時 30 分（05:50 抵達、08:20 起飛），請留意登機門與時間。'] },
       { n: 'var(--yellow)', tags: ['look'], t: '斯德哥爾摩市區觀光', m: '瑞典首都，市區由兩萬多個島嶼組成，有「北歐威尼斯」的美名。', spots: ['皇宮', '大教堂', '舊城區'] }
     ] },
     { d: 'D3', date: '12/14', wd: '一', where: '瑞典到冰島', title: '飛往冰島，泡藍湖', ill: 'lagoon', c: 'var(--aqua)', items: [
-      { n: 'var(--aqua)', tags: ['plane'], t: '斯德哥爾摩 → 雷克雅未克', m: '飛行約 3 小時 25 分。' },
+      { n: 'var(--aqua)', tags: ['plane'], t: '斯德哥爾摩 → 雷克雅未克', m: 'FI307・12:45 起飛，15:15 抵達。飛行約 3 小時 30 分。' },
       { n: 'var(--green)', tags: ['enter'], t: '藍湖溫泉', m: '位於雷克雅未克西北約 70 公里，戶外約 10℃ 泡溫泉。', spots: ['溫泉池', '蒸氣室', '烤箱', '溫水按摩水柱'],
         notes: ['請自備泳裝用具。', '中段航班對行李重量限制嚴格，搭機前請留意。', 'SPA 按摩依流程費用不一，需自費。'] }
     ] },
@@ -846,8 +894,9 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
       { n: 'var(--coral)', tags: ['look'], t: '雷克雅未克市區觀光', m: '市區地標一次逛完。', spots: ['維京船雕塑', 'Harpa 音樂廳', '哈爾格林姆教堂', '市政廳', '國會樓'] }
     ] },
     { d: 'D7', date: '12/18', wd: '五', where: '芬蘭', title: '赫爾辛基', ill: 'helsinki', c: 'var(--green)', items: [
+      { n: 'var(--aqua)', tags: ['plane'], t: '雷克雅未克 → 赫爾辛基', m: 'FI342・07:30 起飛，13:00 抵達。飛行約 3 小時 30 分。' },
       { n: 'var(--green)', tags: ['look'], t: '赫爾辛基市區觀光', m: '芬蘭首都，混合北歐與俄羅斯風情。', spots: ['港區露天市場', '中央市集', '議會廣場', '烏斯潘斯基東正教教堂'],
-        notes: ['中央市集週一至週六 9:00 到 18:00 營業。', '烏斯潘斯基東正教教堂入內需自費門票，每人 5 歐。', '冰島到赫爾辛基的移動，行程表沒有列出，請以出發前說明會為準。'] }
+        notes: ['中央市集週一至週六 9:00 到 18:00 營業。', '烏斯潘斯基東正教教堂入內需自費門票，每人 5 歐。'] }
     ] },
     { d: 'D8', date: '12/19', wd: '六', where: '芬蘭，波羅的海', title: '波爾沃與遊輪', ill: 'ship', c: 'var(--green)', items: [
       { n: 'var(--yellow)', tags: [], t: '波爾沃小鎮', m: '芬蘭第二古城，在舊城區漫步。', spots: ['舊市政廳', '大教堂', '河邊磚紅色木屋群'] },
@@ -857,10 +906,11 @@ footer { margin-top: 44px; font-size: .82rem; color: var(--muted); text-align: c
     { d: 'D9', date: '12/20', wd: '日', where: '愛沙尼亞，土耳其轉機', title: '塔林，返程轉機', ill: 'tallinn', c: 'var(--coral)', items: [
       { n: 'var(--coral)', tags: ['look'], t: '塔林市區觀光', m: '愛沙尼亞首都，舊城區保存完整。', spots: ['舊城區', '市政廳廣場', '聖尼古拉教堂', '三姐妹之屋', '聖歐拉夫教堂', '圖穆皮城堡', '古城牆'] },
       { n: 'var(--yellow)', tags: ['bus'], t: '前往機場', m: '搭乘專車前往塔林機場。' },
-      { n: 'var(--aqua)', tags: ['plane'], t: '塔林 → 伊斯坦堡', m: '飛行約 3 小時 5 分，在伊斯坦堡轉機飛往台北。' }
+      { n: 'var(--aqua)', tags: ['plane'], t: '塔林 → 伊斯坦堡', m: 'TK1424・19:05 起飛，23:45 抵達。飛行約 3 小時 40 分，在伊斯坦堡轉機飛往台北。',
+        notes: ['在伊斯坦堡的轉機時間約 2 小時 10 分（23:45 抵達、隔天 01:55 起飛），時間較趕。'] }
     ] },
     { d: 'D10', date: '12/21', wd: '一', where: '土耳其到台灣', title: '回到桃園', ill: 'plane', c: 'var(--bg)', items: [
-      { n: 'var(--aqua)', tags: ['plane'], t: '伊斯坦堡 → 桃園', m: '飛行約 10 小時 25 分，抵達桃園國際機場。' }
+      { n: 'var(--aqua)', tags: ['plane'], t: '伊斯坦堡 → 桃園', m: 'TK024・01:55 起飛，17:40 抵達桃園國際機場。飛行約 10 小時 45 分。' }
     ] }
   ];
 
